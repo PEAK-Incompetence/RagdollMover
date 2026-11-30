@@ -713,6 +713,7 @@ local discMaterialPartial
 local ballMaterial
 if CLIENT then
 	local dxlevel = render.GetDXLevel()
+	local dx95 = dxlevel == 95
 	local dx11 = dxlevel >= 110 and dxlevel <= 114
 	local dx12 = dxlevel >= 120
 	local discPath = "ragdollmover/disc"
@@ -724,6 +725,8 @@ if CLIENT then
 		dxPath = "_dx11"
 	elseif dx12 then
 		dxPath = "_dx12"
+	elseif dx95 then
+		dxPath = "_dx95"
 	end
 	discMaterial = Material(discPath .. dxPath)
 	discMaterialPartial = Material(discPartialPath .. dxPath)
