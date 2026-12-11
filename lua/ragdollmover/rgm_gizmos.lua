@@ -40,11 +40,13 @@ if CLIENT then
 	cvars.AddChangeCallback("ragdollmover_disc_old", function()
 		local pl = LocalPlayer()
 		local axis = RAGDOLLMOVER[pl] and RAGDOLLMOVER[pl].Axis
-		axis.Axises[8].linepositions = nil
-		axis.Axises[9].linepositions = nil
-		axis.Axises[10].linepositions = nil
-		axis.Axises[11].linepositions = nil
-		axis.Axises[12].linepositions = nil
+		if axis and axis.Axises then
+			axis.Axises[8].linepositions = nil
+			axis.Axises[9].linepositions = nil
+			axis.Axises[10].linepositions = nil
+			axis.Axises[11].linepositions = nil
+			axis.Axises[12].linepositions = nil
+		end
 	end, "ragdollmover_disc_old_callback")
 
 end
